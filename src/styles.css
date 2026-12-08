@@ -383,3 +383,9 @@ body:has(.active-banner) .fab { bottom: calc(var(--safe-b) + 140px); }
 .backup-rem { text-align: left; font-size: 14px; }
 .list-row.static { cursor: default; align-items: flex-start; }
 .list-row.static .sets-inline { justify-content: flex-end; }
+.add-actions .btn { font-size: 15px; padding: 0 8px; gap: 6px; }
+.copy-y { display: block; width: 100%; text-align: left; font-size: 13px; color: var(--accent); padding: 6px 0 4px; }
+.water .row-gap .btn { min-height: 40px; font-size: 14px; padding: 0 6px; }
+.glasses { display: grid; gap: 4px; }
+.glass { height: 36px; border-radius: 4px 4px 9px 9px; border: 2px solid #2b4a5a; background: transparent; }
+.glass.on { background: linear-gradient(to top, #3DD5FF 75%, transparent 75%); border-color: #3DD5FF; }

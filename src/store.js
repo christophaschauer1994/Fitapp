@@ -12,6 +12,7 @@ export const cardio = signal([]);         // {id, date, type: 'run'|'ride', km, 
 export const settings = signal(DEFAULT_SETTINGS);
 export const active = signal(null);       // laufende Einheit
 export const exNotes = signal({});        // Notizen pro Übung {exerciseId: text}
+export const water = signal({});          // {YYYY-MM-DD: ml}
 export const meals = signal([]);          // Ernährungseinträge {id, day, t, meal, name, brand, grams, n, code, source}
 export const foods = signal([]);          // {type:'food'} eigene Lebensmittel, {type:'fav'} Favoriten-Mahlzeiten
 
@@ -48,6 +49,7 @@ export async function init() {
   settings.value = { ...DEFAULT_SETTINGS, ...(kvm.settings || {}) };
   active.value = kvm.active?.workout || null;
   exNotes.value = kvm.exnotes?.map || {};
+  water.value = kvm.water?.days || {};
   meals.value = ml.sort((a, b) => a.t - b.t);
   foods.value = fd;
   ready.value = true;
@@ -96,6 +98,11 @@ export function setExNote(id, text) {
   if (text && text.trim()) map[id] = text.trim(); else delete map[id];
   exNotes.value = map;
   return db.put('kv', { id: 'exnotes', map });
+}
+export function addWater(day, ml) {
+  const days = { ...water.value, [day]: Math.max(0, (water.value[day] || 0) + ml) };
+  water.value = days;
+  return db.put('kv', { id: 'water', days });
 }
 export function updateSettings(patch) {
   settings.value = { ...settings.value, ...patch };

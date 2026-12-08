@@ -30,5 +30,5 @@ export const DEFAULT_SETTINGS = {
   accent: '#C6FF3D',
   quotes: DEFAULT_QUOTES,
   barKg: 20,
-  goals: { kcal: 2500, p: 150, c: 300, f: 75 },
+  goals: { kcal: 2500, p: 150, c: 300, f: 75, water: 2500 },
 };
