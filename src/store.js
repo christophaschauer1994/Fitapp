@@ -11,6 +11,7 @@ export const bodyweights = signal([]);    // {id: 'YYYY-MM-DD', date, kg}
 export const cardio = signal([]);         // {id, date, type: 'run'|'ride', km, min, rpe, source}
 export const settings = signal(DEFAULT_SETTINGS);
 export const active = signal(null);       // laufende Einheit
+export const exNotes = signal({});        // Notizen pro Übung {exerciseId: text}
 export const meals = signal([]);          // Ernährungseinträge {id, day, t, meal, name, brand, grams, n, code, source}
 export const foods = signal([]);          // {type:'food'} eigene Lebensmittel, {type:'fav'} Favoriten-Mahlzeiten
 
@@ -46,6 +47,7 @@ export async function init() {
   cardio.value = cd.sort((a, b) => b.date - a.date);
   settings.value = { ...DEFAULT_SETTINGS, ...(kvm.settings || {}) };
   active.value = kvm.active?.workout || null;
+  exNotes.value = kvm.exnotes?.map || {};
   meals.value = ml.sort((a, b) => a.t - b.t);
   foods.value = fd;
   ready.value = true;
@@ -89,6 +91,12 @@ export const saveMeal = (m) => upsert(meals, 'meals', m, (a, b) => a.t - b.t);
 export const deleteMeal = (id) => remove(meals, 'meals', id);
 export const saveFood = (f) => upsert(foods, 'foods', f);
 export const deleteFood = (id) => remove(foods, 'foods', id);
+export function setExNote(id, text) {
+  const map = { ...exNotes.value };
+  if (text && text.trim()) map[id] = text.trim(); else delete map[id];
+  exNotes.value = map;
+  return db.put('kv', { id: 'exnotes', map });
+}
 export function updateSettings(patch) {
   settings.value = { ...settings.value, ...patch };
   return db.put('kv', settings.value);

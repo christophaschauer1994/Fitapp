@@ -88,6 +88,11 @@ export function ExerciseInfo({ id, onClose }) {
         <div class="label">{ex.bw ? 'Verlauf (Wdh. bzw. 1RM)' : 'Geschätztes 1RM'}</div>
         <div class="card"><LineChart points={hist} unit={ex.bw ? '' : ' kg'} decimals={1} />
           {best && <div class="muted small">Bestwert {fmt1(best.v)} am {dateShort(best.t)} · {hist.length} Einheiten</div>}</div>
+        <div class="label">Letzte Einheiten</div>
+        {recentSessions(id).map((r) => (
+          <div class="list-row static"><span class="muted small">{dateShort(r.t)}</span>
+            <span class="sets-inline">{r.sets.map((s) => <span class={s.warmup ? 'wu' : ''}>{ex.bw ? (s.w ? `KG+${fmt1(s.w)}` : 'KG') : fmt1(s.w)}×{s.r}</span>)}</span></div>
+        ))}
       </>}
       {ex.custom && <>
         <button class="btn ghost block" onClick={() => setEdit(true)}><Icon name="edit" size={18} /> Bearbeiten</button>
@@ -132,4 +137,14 @@ function ExerciseFormInner({ onClose, onSaved, exercise, initialName = '' }) {
       <div class="chips">{MUSCLE_IDS.map((m) => <button class={`chip ${f.secondary.includes(m) ? 'half' : ''}`} onClick={() => toggle('secondary', m)}>{MUSCLES[m].name}</button>)}</div>
     </Sheet>
   );
+}
+
+function recentSessions(id) {
+  const out = [];
+  for (const w of workouts.value) {
+    const it = w.items.find((i) => i.exerciseId === id);
+    if (it) out.push({ t: w.startedAt, sets: it.sets });
+    if (out.length >= 5) break;
+  }
+  return out;
 }

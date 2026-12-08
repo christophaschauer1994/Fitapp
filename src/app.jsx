@@ -25,7 +25,7 @@ function ActiveBanner() {
   const a = active.value;
   return (
     <button class="active-banner" onClick={() => navigate('/workout')}>
-      <span class="pulse" /> <b>{a.name}</b> <span class="mono">{clock((now - a.startedAt) / 1000)}</span>
+      <span class="pulse" /> <b>{a.editing ? 'Bearbeitung offen' : a.name}</b> {!a.editing && <span class="mono">{clock((now - a.startedAt) / 1000)}</span>}
       <span class="grow" /> Fortsetzen <Icon name="up" size={16} />
     </button>
   );

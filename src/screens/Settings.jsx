@@ -19,13 +19,15 @@ export function Settings() {
   const doExport = async () => {
     const data = await exportAll();
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
+    const done = () => updateSettings({ lastBackupAt: Date.now() });
     const name = `fit-backup-${isoDay()}.json`;
     const file = new File([blob], name, { type: 'application/json' });
     if (navigator.canShare?.({ files: [file] })) {
-      try { await navigator.share({ files: [file], title: 'Fit Backup' }); return; } catch (e) { if (e.name === 'AbortError') return; }
+      try { await navigator.share({ files: [file], title: 'Fit Backup' }); done(); showToast('Backup erstellt'); return; } catch (e) { if (e.name === 'AbortError') return; }
     }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    done();
   };
   const doImport = (e) => {
     const f = e.target.files[0]; e.target.value = '';
@@ -82,7 +84,8 @@ export function Settings() {
 
       <div class="card">
         <div class="label">Daten & Backup</div>
-        <div class="muted small">Alle Daten liegen nur auf diesem Gerät. Exportiere regelmäßig ein Backup (z. B. in iCloud Drive).</div>
+        <div class="muted small">Alle Daten liegen nur auf diesem Gerät. Exportiere regelmäßig ein Backup (z. B. in iCloud Drive).
+          {s.lastBackupAt ? ` Letztes Backup: ${dateShort(s.lastBackupAt)}.` : ' Noch kein Backup.'}</div>
         <button class="btn ghost block" onClick={doExport}><Icon name="download" size={18} /> Backup exportieren</button>
         <label class="btn ghost block"><Icon name="share" size={18} /> Backup importieren
           <input type="file" accept="application/json,.json" hidden onChange={doImport} /></label>

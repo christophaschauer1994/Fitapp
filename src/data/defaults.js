@@ -29,5 +29,6 @@ export const DEFAULT_SETTINGS = {
   restSec: 90,
   accent: '#C6FF3D',
   quotes: DEFAULT_QUOTES,
+  barKg: 20,
   goals: { kcal: 2500, p: 150, c: 300, f: 75 },
 };

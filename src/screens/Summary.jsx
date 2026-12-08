@@ -5,6 +5,8 @@ import { Icon } from '../components/Icon';
 import { BodyMap } from '../components/BodyMap';
 import { MUSCLES } from '../data/muscles';
 import { prLabel } from '../lib/stats';
+import { editWorkout } from '../lib/workout';
+import { active } from '../store';
 import { fmt0, fmt1, duration, dateLong } from '../lib/format';
 
 export const setLabel = (s, ex) => `${ex?.bw ? (s.w ? `KG+${fmt1(s.w)}` : 'KG') : fmt1(s.w)}×${s.r}`;
@@ -26,9 +28,15 @@ export function Summary({ id, isNew }) {
   return (
     <div class="screen">
       <Header title={isNew ? 'Stark gemacht!' : w.name} sub={dateLong(w.startedAt)} back={isNew ? null : '/history'}
-        right={!isNew && <button class="icon-btn danger" aria-label="Löschen" onClick={async () => {
-          if (confirm('Diese Einheit löschen?')) { await deleteWorkout(w.id); navigate('/history', true); }
-        }}><Icon name="trash" /></button>} />
+        right={<>
+          <button class="icon-btn" aria-label="Bearbeiten" onClick={() => {
+            if (active.value && !active.value.editing) return alert('Es läuft gerade ein Training. Beende es zuerst.');
+            editWorkout(w); navigate('/workout');
+          }}><Icon name="edit" /></button>
+          {!isNew && <button class="icon-btn danger" aria-label="Löschen" onClick={async () => {
+            if (confirm('Diese Einheit löschen?')) { await deleteWorkout(w.id); navigate('/history', true); }
+          }}><Icon name="trash" /></button>}
+        </>} />
 
       <div class="hero-stat">
         <div class="hero-v">{fmt0(w.stats.volume)}<small> kg</small></div>

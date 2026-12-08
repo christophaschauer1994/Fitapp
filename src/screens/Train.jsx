@@ -18,7 +18,7 @@ export function Train() {
       <Header title="Training" />
       {active.value && (
         <button class="card accent-card" onClick={() => navigate('/workout')}>
-          <div class="label">Läuft gerade</div>
+          <div class="label">{active.value.editing ? 'Bearbeitung offen' : 'Läuft gerade'}</div>
           <div class="big-title">{active.value.name}</div>
           <div class="muted">Fortsetzen →</div>
         </button>

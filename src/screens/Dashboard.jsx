@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'preact/hooks';
-import { workouts, cardio, exerciseMap, exercises, bodyweights, currentBodyweight, active, saveBodyweight, saveCardio, deleteCardio } from '../store';
+import { settings, meals, workouts, cardio, exerciseMap, exercises, bodyweights, currentBodyweight, active, saveBodyweight, saveCardio, deleteCardio } from '../store';
 import { Header, navigate, Seg, Stat, Sheet, showToast, actionSheet } from '../components/ui';
 import { Icon } from '../components/Icon';
 import { BodyMap } from '../components/BodyMap';
 import { LineChart, BarChart, TargetBars } from '../components/Charts';
 import { MUSCLES, MUSCLE_IDS } from '../data/muscles';
-import { recommend, neglected, setsSince, weeklySeries, exerciseHistory, prLabel, cardioLegLoad } from '../lib/stats';
+import { weekStreak, recommend, neglected, setsSince, weeklySeries, exerciseHistory, prLabel, cardioLegLoad } from '../lib/stats';
 import { NutritionCard } from './Nutrition';
 import { startWorkout } from '../lib/workout';
 import { fmt0, fmt1, dateShort, dateDay, startOfWeek, isoDay, relDays, uid, num, DAY } from '../lib/format';
@@ -37,13 +37,15 @@ export function Dashboard() {
 
       {active.value && (
         <button class="card accent-card" onClick={() => navigate('/workout')}>
-          <div class="label">Training läuft</div><div class="big-title">{active.value.name}</div><div class="muted">Fortsetzen →</div>
+          <div class="label">{active.value.editing ? 'Bearbeitung offen' : 'Training läuft'}</div><div class="big-title">{active.value.name}</div><div class="muted">Fortsetzen →</div>
         </button>
       )}
 
+      <BackupReminder />
+
       <div class="stats3">
+        <Stat value={weekStreak(W, cardio.value)} unit={' Wo.'} label="Serie 🔥" />
         <Stat value={thisWeek.count} label="Einheiten / Woche" />
-        <Stat value={thisWeek.sets} label="Sätze" />
         <Stat value={fmt1(thisWeek.volume / 1000)} unit=" t" label="Volumen" />
       </div>
 
@@ -204,5 +206,17 @@ function CardioSheet({ open, onClose }) {
       <label class="field"><span>Anstrengung (RPE): <b>{f.rpe}</b> – {f.rpe <= 3 ? 'locker' : f.rpe <= 6 ? 'moderat' : f.rpe <= 8 ? 'hart' : 'maximal'}</span>
         <input type="range" min="1" max="10" value={f.rpe} onInput={(e) => setF({ ...f, rpe: +e.target.value })} /></label>
     </Sheet>
+  );
+}
+
+function BackupReminder() {
+  const last = settings.value.lastBackupAt;
+  const has = workouts.value.length + meals.value.length >= 3;
+  if (!has || (last && Date.now() - last < 14 * DAY)) return null;
+  return (
+    <button class="card warn backup-rem" onClick={() => navigate('/settings')}>
+      <div class="label">Datensicherung</div>
+      <div>{last ? `Letztes Backup ${relDays(last)}.` : 'Du hast noch kein Backup gemacht.'} Deine Daten liegen nur auf diesem iPhone – jetzt sichern →</div>
+    </button>
   );
 }

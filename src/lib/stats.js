@@ -234,3 +234,12 @@ export function recommend(allWorkouts, cardioList, exMap, allExercises, now = Da
   const tired = MUSCLE_IDS.filter((m) => muscle[m].readiness < 0.85);
   return { split: pick, focus, exercises: chosen.slice(0, 6), reasons, notes, muscle, tired };
 }
+
+/** Wochen in Folge mit mindestens einer Einheit (Kraft oder Ausdauer). Laufende Woche zählt, bricht die Serie aber nicht. */
+export function weekStreak(allWorkouts, cardioList, now = Date.now()) {
+  const weeks = new Set([...allWorkouts.map((w) => w.startedAt), ...cardioList.map((c) => c.date)].map((t) => startOfWeek(t)));
+  let wk = startOfWeek(now), n = 0;
+  if (!weeks.has(wk)) wk -= 7 * DAY;
+  while (weeks.has(wk)) { n++; wk = startOfWeek(wk - 3 * DAY); }
+  return n;
+}
