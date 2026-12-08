@@ -4,6 +4,7 @@ import { meals, foods, settings, currentBodyweight, saveMeal, deleteMeal, saveFo
 import { Header, Sheet, Seg, showToast, actionSheet } from '../components/ui';
 import { Icon } from '../components/Icon';
 import { BarChart } from '../components/Charts';
+import { AiPhoto } from './AiPhoto';
 import { BarcodeScanner } from '../components/BarcodeScanner';
 import { MEALS, defaultMeal, macros, sumMacros, searchFoods, lookupBarcode, foodKey } from '../lib/food';
 import { uid, num, fmt0, fmt1, isoDay, DAY } from '../lib/format';
@@ -146,6 +147,7 @@ function AddFood({ day, meal: initialMeal, onClose }) {
   const [pick, setPick] = useState(null);
   const [scan, setScan] = useState(false);
   const [manual, setManual] = useState(null);
+  const [ai, setAi] = useState(false);
   const abort = useRef();
 
   const recent = useMemo(() => {
@@ -210,7 +212,8 @@ function AddFood({ day, meal: initialMeal, onClose }) {
   return (
     <Sheet open full title="Hinzufügen" onClose={onClose}>
       <div class="chips scroll">{MEALS.map((m) => <button class={`chip ${m === meal ? 'on' : ''}`} onClick={() => setMeal(m)}>{m}</button>)}</div>
-      <div class="add-actions">
+      <div class="add-actions three">
+        <button class="btn ai-btn" onClick={() => setAi(true)}><Icon name="camera" size={20} /> Foto (KI)</button>
         <button class="btn" onClick={() => setScan(true)}><Icon name="barcode" size={20} /> Scannen</button>
         <button class="btn" onClick={() => setManual({})}><Icon name="edit" size={18} /> Manuell</button>
       </div>
@@ -252,6 +255,7 @@ function AddFood({ day, meal: initialMeal, onClose }) {
       </>}
 
       {pick && <AmountSheet food={pick} day={day} meal={meal} onClose={() => setPick(null)} onSaved={onClose} />}
+      {ai && <AiPhoto day={day} meal={meal} onClose={() => setAi(false)} onDone={onClose} />}
       {scan && <BarcodeScanner onResult={onBarcode} onClose={() => setScan(false)} />}
       {manual && <ManualFood init={manual} onClose={() => setManual(null)} onCreated={(f) => { setManual(null); setPick(f); }} />}
     </Sheet>

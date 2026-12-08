@@ -6,6 +6,7 @@ import { ACCENTS } from '../data/defaults';
 import { exportAll, importAll, clearAll } from '../db';
 import { BodyweightSheet } from './Dashboard';
 import { ExerciseInfo, ExerciseForm } from './Exercises';
+import { AI_MODELS, getAiConfig, setAiKey, setAiModel } from '../lib/aiConfig';
 import { fmt1, dateShort, isoDay } from '../lib/format';
 
 export function Settings() {
@@ -77,6 +78,8 @@ export function Settings() {
         {custom.map((e) => <div class="list-row" onClick={() => setInfo(e.id)}><span>{e.name}</span><Icon name="right" size={16} /></div>)}
       </div>
 
+      <AiSettings />
+
       <div class="card">
         <div class="label">Daten & Backup</div>
         <div class="muted small">Alle Daten liegen nur auf diesem Gerät. Exportiere regelmäßig ein Backup (z. B. in iCloud Drive).</div>
@@ -88,7 +91,7 @@ export function Settings() {
           await clearAll(); await init(); showToast('Alle Daten gelöscht');
         }}><Icon name="trash" size={18} /> Alle Daten löschen</button>
       </div>
-      <div class="muted small center">Fit · v0.1</div>
+      <div class="muted small center">Fit · v0.3</div>
 
       <BodyweightSheet open={bwOpen} onClose={() => setBwOpen(false)} />
       <QuotesEditor open={quotes} onClose={() => setQuotes(false)} />
@@ -115,5 +118,25 @@ function QuotesEditor({ open, onClose }) {
         </div>
       ))}
     </Sheet>
+  );
+}
+
+function AiSettings() {
+  const [cfg, setCfg] = useState(getAiConfig());
+  const [k, setK] = useState('');
+  const refresh = () => setCfg(getAiConfig());
+  return (
+    <div class="card">
+      <div class="label"><Icon name="bolt" size={16} /> KI-Fotoerkennung</div>
+      {cfg.key
+        ? <div class="list-row"><span>API-Schlüssel: <span class="mono">…{cfg.key.slice(-4)}</span></span>
+            <button class="link danger" onClick={() => { if (confirm('API-Schlüssel entfernen?')) { setAiKey(''); refresh(); } }}>Entfernen</button></div>
+        : <div class="row-gap"><input class="flex-in" type="password" autocomplete="off" placeholder="sk-ant-…" value={k} onInput={(e) => setK(e.target.value)} />
+            <button class="btn primary" style={{ flex: 'none' }} disabled={k.trim().length < 20} onClick={() => { setAiKey(k); setK(''); refresh(); showToast('Schlüssel gespeichert'); }}>OK</button></div>}
+      <label class="field"><span>Modell</span>
+        <select value={cfg.model} onChange={(e) => { setAiModel(e.target.value); refresh(); }}>
+          {AI_MODELS.map(([id, l]) => <option value={id}>{l}</option>)}</select></label>
+      <div class="muted small">Schlüssel von console.anthropic.com. Er bleibt nur auf diesem Gerät und ist nicht im Backup enthalten.</div>
+    </div>
   );
 }

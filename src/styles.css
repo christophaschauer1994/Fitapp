@@ -347,3 +347,27 @@ body:has(.active-banner) .fab { bottom: calc(var(--safe-b) + 140px); }
 .scanner-err { position: absolute; top: 22%; left: 20px; right: 20px; text-align: center; color: #ffd27a; }
 .scanner-manual { position: absolute; left: 16px; right: 16px; bottom: calc(var(--safe-b) + 20px); display: flex; gap: 8px; }
 .scanner-manual input { flex: 1; background: rgba(30,30,30,.9); border: 1px solid var(--line); border-radius: 12px; padding: 0 14px; font-size: 18px; height: 50px; outline: none; }
+
+/* KI-Foto */
+.add-actions.three { grid-template-columns: 1.2fr 1fr 1fr; }
+.add-actions.three .btn { padding: 0 8px; font-size: 15px; gap: 6px; }
+.ai-btn { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 700; }
+.photo-drop { width: 100%; aspect-ratio: 4 / 3; border: 2px dashed #333; border-radius: var(--r); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--text); text-align: center; }
+.photo-drop svg { color: var(--accent); }
+.photo-prev { position: relative; border-radius: var(--r); overflow: hidden; max-height: 40vh; }
+.photo-prev img { width: 100%; max-height: 40vh; object-fit: cover; display: block; }
+.photo-change { position: absolute; right: 10px; bottom: 10px; background: rgba(0,0,0,.7); padding: 6px 10px; border-radius: 10px; font-size: 13px; font-weight: 600; }
+.spinner.dark { border-color: rgba(0,0,0,.25); border-top-color: #000; }
+.ai-head > * + * { margin-top: 4px; }
+.ai-item { background: var(--s1); border: 1px solid var(--line); border-radius: 14px; padding: 8px 10px 10px; }
+.ai-item-top { display: flex; align-items: center; gap: 6px; }
+.ai-name { flex: 1; min-width: 0; background: none; border: 0; border-bottom: 1px solid transparent; font-weight: 650; font-size: 16px; padding: 6px 0; outline: none; }
+.ai-name:focus { border-bottom-color: var(--accent); }
+.conf { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: var(--s3); color: var(--muted); }
+.conf.niedrig { color: #ffb13d; }
+.ai-grid { display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr 1fr; gap: 5px; }
+.ai-grid label { display: flex; flex-direction: column; gap: 3px; font-size: 10px; color: var(--muted); text-align: center; }
+.ai-grid input { width: 100%; height: 42px; border-radius: 10px; background: var(--s2); border: 1px solid var(--line); text-align: center; font-size: 16px; font-weight: 700; outline: none; font-variant-numeric: tabular-nums; }
+.ai-grid label.p input { color: var(--accent); }
+.ai-grid input:focus { border-color: var(--accent); }
+.steps { padding-left: 20px; line-height: 1.6; }
