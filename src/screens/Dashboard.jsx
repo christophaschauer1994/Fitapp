@@ -6,6 +6,7 @@ import { BodyMap } from '../components/BodyMap';
 import { LineChart, BarChart, TargetBars } from '../components/Charts';
 import { MUSCLES, MUSCLE_IDS } from '../data/muscles';
 import { recommend, neglected, setsSince, weeklySeries, exerciseHistory, prLabel, cardioLegLoad } from '../lib/stats';
+import { NutritionCard } from './Nutrition';
 import { startWorkout } from '../lib/workout';
 import { fmt0, fmt1, dateShort, dateDay, startOfWeek, isoDay, relDays, uid, num, DAY } from '../lib/format';
 
@@ -45,6 +46,8 @@ export function Dashboard() {
         <Stat value={thisWeek.sets} label="Sätze" />
         <Stat value={fmt1(thisWeek.volume / 1000)} unit=" t" label="Volumen" />
       </div>
+
+      <NutritionCard onOpen={() => navigate('/food')} />
 
       {/* Empfehlung */}
       <div class="card rec">

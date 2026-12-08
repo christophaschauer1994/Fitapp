@@ -9,11 +9,13 @@ import { Summary } from './screens/Summary';
 import { History } from './screens/History';
 import { Settings } from './screens/Settings';
 import { Share } from './screens/Share';
+import { Nutrition } from './screens/Nutrition';
 import { clock } from './lib/format';
 
 const TABS = [
   ['/', 'home', 'Übersicht'],
   ['/train', 'dumbbell', 'Training'],
+  ['/food', 'food', 'Ernährung'],
   ['/history', 'history', 'Verlauf'],
   ['/settings', 'more', 'Mehr'],
 ];
@@ -40,6 +42,7 @@ export function App() {
     case 'workout': screen = <Workout />; tabs = false; break;
     case 'summary': screen = <Summary id={parts[1]} isNew={query.includes('new=1')} />; break;
     case 'share': screen = <Share id={parts[1]} />; tabs = false; break;
+    case 'food': screen = <Nutrition />; break;
     case 'history': screen = <History />; break;
     case 'settings': screen = <Settings />; break;
     default: screen = <Dashboard />;

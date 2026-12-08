@@ -24,6 +24,9 @@ const P = {
   flip: 'M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4',
   image: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01',
   download: 'M12 4v11M7 10l5 5 5-5M5 20h14',
+  barcode: 'M4 5v14M7 5v14M10 5v14M14 5v14M16 5v14M20 5v14',
+  food: 'M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 1-3 4-3 7h3v11',
+  star: 'M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z',
   scale: 'M5 4h14l2 16H3zM12 8l2 3M9 11a3 3 0 0 1 6 0',
 };
 export function Icon({ name, size = 22, stroke = 2, ...rest }) {

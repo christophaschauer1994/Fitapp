@@ -11,6 +11,8 @@ export const bodyweights = signal([]);    // {id: 'YYYY-MM-DD', date, kg}
 export const cardio = signal([]);         // {id, date, type: 'run'|'ride', km, min, rpe, source}
 export const settings = signal(DEFAULT_SETTINGS);
 export const active = signal(null);       // laufende Einheit
+export const meals = signal([]);          // Ernährungseinträge {id, day, t, meal, name, brand, grams, n, code, source}
+export const foods = signal([]);          // {type:'food'} eigene Lebensmittel, {type:'fav'} Favoriten-Mahlzeiten
 
 const byDateDesc = (a, b) => (b.startedAt || b.date) - (a.startedAt || a.date);
 
@@ -29,8 +31,8 @@ export const currentBodyweight = computed(() => {
 });
 
 export async function init() {
-  const [w, ex, tpl, bw, cd, kv] = await Promise.all(
-    ['workouts', 'exercises', 'templates', 'bodyweight', 'cardio', 'kv'].map(db.getAll));
+  const [w, ex, tpl, bw, cd, kv, ml, fd] = await Promise.all(
+    ['workouts', 'exercises', 'templates', 'bodyweight', 'cardio', 'kv', 'meals', 'foods'].map(db.getAll));
   const kvm = Object.fromEntries(kv.map((r) => [r.id, r]));
   if (!kvm.seeded) {
     for (const t of DEFAULT_TEMPLATES) await db.put('templates', t);
@@ -44,6 +46,8 @@ export async function init() {
   cardio.value = cd.sort((a, b) => b.date - a.date);
   settings.value = { ...DEFAULT_SETTINGS, ...(kvm.settings || {}) };
   active.value = kvm.active?.workout || null;
+  meals.value = ml.sort((a, b) => a.t - b.t);
+  foods.value = fd;
   ready.value = true;
   if (navigator.storage?.persist) navigator.storage.persist().catch(() => {});
 }
@@ -81,6 +85,10 @@ export const saveBodyweight = (b) => upsert(bodyweights, 'bodyweight', b, (a, b)
 export const deleteBodyweight = (id) => remove(bodyweights, 'bodyweight', id);
 export const saveCardio = (c) => upsert(cardio, 'cardio', c, (a, b) => b.date - a.date);
 export const deleteCardio = (id) => remove(cardio, 'cardio', id);
+export const saveMeal = (m) => upsert(meals, 'meals', m, (a, b) => a.t - b.t);
+export const deleteMeal = (id) => remove(meals, 'meals', id);
+export const saveFood = (f) => upsert(foods, 'foods', f);
+export const deleteFood = (id) => remove(foods, 'foods', id);
 export function updateSettings(patch) {
   settings.value = { ...settings.value, ...patch };
   return db.put('kv', settings.value);

@@ -1,6 +1,6 @@
 # Fit – persönliche Fitness-Web-App
 
-Mobile Web-App (PWA) für Krafttraining: Einheiten erfassen, Abschluss-Statistik mit Rekorden, Selfie-Share, Dashboard mit Muskel-Heatmap und Trainingsempfehlung. Alle Daten liegen lokal im Browser (IndexedDB); Backup per Export/Import (Mehr → Daten & Backup).
+Mobile Web-App (PWA) für Krafttraining und Ernährung: Einheiten erfassen, Abschluss-Statistik mit Rekorden, Selfie-Share, Dashboard mit Muskel-Heatmap und Trainingsempfehlung, Kalorien- und Proteintracking (Open Food Facts, Barcode-Scan, Favoriten). Alle Daten liegen lokal im Browser (IndexedDB); Backup per Export/Import (Mehr → Daten & Backup).
 
 ## Entwickeln
 ```
